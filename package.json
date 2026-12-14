@@ -1,0 +1,21 @@
+{
+  "name": "base",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Source-backed job market database (salaries, vacancies, AI exposure, education) for professionals hired from Brazil.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "run:new": "node tools/new-run.js",
+    "fx": "node tools/fetch-fx.js",
+    "coverage": "node tools/coverage.js",
+    "ingest": "node tools/ingest.js",
+    "validate": "node tools/validate.js",
+    "build": "node tools/build-latest.js",
+    "test": "node --test test/*.test.js",
+    "check": "node tools/validate.js && node --test test/*.test.js"
+  },
+  "license": "Unlicense"
+}
