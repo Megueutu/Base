@@ -1,6 +1,7 @@
 region_id,kind,name_en,name_pt,iso2,currency,salary_payments_per_year,annual_work_hours,notes
 br,country,Brazil,Brasil,BR,BRL,12,2080,CLT monthly salaries are annualized × 13.33 (13th salary + 1/3 vacation bonus) by tools/ingest.js; PJ and others × 12.
 br-sp,subnational,São Paulo (state),Estado de São Paulo,BR,BRL,12,2080,Same annualization rules as br.
+br-sp-city,subnational,São Paulo (city),Município de São Paulo,BR,BRL,12,2080,Use when a source publishes figures for the city (capital) rather than the state.
 remote-br-usd,remote,Remote from Brazil (paid in USD),Remoto a partir do Brasil (pago em USD),BR,USD,12,2080,Foreign employer or platform paying a Brazil-based professional in USD; usually contractor.
 remote-br-eur,remote,Remote from Brazil (paid in EUR),Remoto a partir do Brasil (pago em EUR),BR,EUR,12,2080,Foreign employer or platform paying a Brazil-based professional in EUR; usually contractor.
 us,country,United States,Estados Unidos,US,USD,12,2080,BLS annualizes hourly wages × 2080.
