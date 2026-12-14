@@ -1,0 +1,204 @@
+{
+  "run_id": "2026-12-14",
+  "created_at": "2026-12-14T20:31:56.198Z",
+  "status": "done",
+  "focus": "first run: broad baseline, Brazil and remote first",
+  "batches": [
+    {
+      "batch_id": "software-br",
+      "occupations": [
+        "software-engineer",
+        "frontend-developer",
+        "backend-developer",
+        "fullstack-developer",
+        "mobile-developer",
+        "qa-engineer"
+      ],
+      "regions": [
+        "br",
+        "br-sp"
+      ],
+      "tables": [
+        "salary",
+        "vacancies",
+        "education"
+      ]
+    },
+    {
+      "batch_id": "tech-other-br",
+      "occupations": [
+        "data-scientist",
+        "data-engineer",
+        "data-analyst",
+        "ml-engineer",
+        "devops-engineer",
+        "database-administrator",
+        "security-analyst",
+        "ux-designer",
+        "product-manager",
+        "engineering-manager",
+        "it-support-technician"
+      ],
+      "regions": [
+        "br",
+        "br-sp"
+      ],
+      "tables": [
+        "salary",
+        "vacancies",
+        "education"
+      ]
+    },
+    {
+      "batch_id": "tech-remote",
+      "occupations": [
+        "software-engineer",
+        "frontend-developer",
+        "backend-developer",
+        "fullstack-developer",
+        "mobile-developer",
+        "qa-engineer",
+        "data-scientist",
+        "data-engineer",
+        "data-analyst",
+        "ml-engineer",
+        "devops-engineer",
+        "database-administrator",
+        "security-analyst",
+        "ux-designer",
+        "product-manager",
+        "engineering-manager",
+        "it-support-technician"
+      ],
+      "regions": [
+        "remote-br-usd",
+        "remote-br-eur"
+      ],
+      "tables": [
+        "salary",
+        "vacancies"
+      ]
+    },
+    {
+      "batch_id": "tech-north-america",
+      "occupations": [
+        "software-engineer",
+        "frontend-developer",
+        "backend-developer",
+        "fullstack-developer",
+        "mobile-developer",
+        "qa-engineer",
+        "data-scientist",
+        "data-engineer",
+        "data-analyst",
+        "ml-engineer",
+        "devops-engineer",
+        "database-administrator",
+        "security-analyst",
+        "ux-designer",
+        "product-manager",
+        "engineering-manager",
+        "it-support-technician"
+      ],
+      "regions": [
+        "us",
+        "ca"
+      ],
+      "tables": [
+        "salary",
+        "education"
+      ]
+    },
+    {
+      "batch_id": "tech-europe",
+      "occupations": [
+        "software-engineer",
+        "frontend-developer",
+        "backend-developer",
+        "fullstack-developer",
+        "mobile-developer",
+        "qa-engineer",
+        "data-scientist",
+        "data-engineer",
+        "data-analyst",
+        "ml-engineer",
+        "devops-engineer",
+        "database-administrator",
+        "security-analyst",
+        "ux-designer",
+        "product-manager",
+        "engineering-manager",
+        "it-support-technician"
+      ],
+      "regions": [
+        "gb",
+        "de",
+        "nl",
+        "ie",
+        "pt",
+        "es",
+        "fr"
+      ],
+      "tables": [
+        "salary"
+      ]
+    },
+    {
+      "batch_id": "ai-exposure-indices",
+      "occupations": [
+        "software-engineer",
+        "frontend-developer",
+        "backend-developer",
+        "fullstack-developer",
+        "mobile-developer",
+        "qa-engineer",
+        "data-scientist",
+        "data-engineer",
+        "data-analyst",
+        "ml-engineer",
+        "devops-engineer",
+        "database-administrator",
+        "security-analyst",
+        "ux-designer",
+        "product-manager",
+        "engineering-manager",
+        "it-support-technician",
+        "customer-support-representative",
+        "accountant",
+        "financial-analyst",
+        "marketing-specialist",
+        "graphic-designer",
+        "translator",
+        "lawyer"
+      ],
+      "regions": [
+        "global",
+        "us",
+        "br"
+      ],
+      "tables": [
+        "ai-exposure"
+      ]
+    },
+    {
+      "batch_id": "contrast-br-us",
+      "occupations": [
+        "customer-support-representative",
+        "accountant",
+        "financial-analyst",
+        "marketing-specialist",
+        "graphic-designer",
+        "translator",
+        "lawyer"
+      ],
+      "regions": [
+        "br",
+        "us"
+      ],
+      "tables": [
+        "salary",
+        "education"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "run_id": "2026-12-14",
+  "files": [
+    "ai-exposure-indices.json",
+    "contrast-br-us.json",
+    "software-br.json",
+    "tech-europe.json",
+    "tech-north-america.json",
+    "tech-other-br.json",
+    "tech-remote.json"
+  ],
+  "appended": {
+    "salaries": 337,
+    "vacancies": 52,
+    "ai-exposure": 78,
+    "education": 24
+  },
+  "skipped_duplicates": 0
+}
