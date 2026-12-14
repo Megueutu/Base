@@ -83,7 +83,7 @@ export function ingestRun(runId, { dryRun = false, pkg = loadPackage(), runsDir 
     const resource = pkg.resource(resourceName);
     const header = pkg.fieldNames(resourceName);
     const { prefix } = Object.values(OBSERVATION_TABLES).find((t) => t.resource === resourceName);
-    const existing = pkg.readRaw(resourceName).rows;
+    const { header: fileHeader, rows: existing } = pkg.readRaw(resourceName);
     const seen = new Set(existing.map((r) => contentKey(r, header)));
     let seq = existing.filter((r) => r.run_id === runId).length;
 
@@ -100,7 +100,7 @@ export function ingestRun(runId, { dryRun = false, pkg = loadPackage(), runsDir 
       fresh.push(item);
     }
 
-    const problems = validateTable(resource, header, [...existing, ...fresh.map((i) => i.cells)], lookup);
+    const problems = validateTable(resource, fileHeader, [...existing, ...fresh.map((i) => i.cells)], lookup);
     for (const p of problems) {
       const i = p.row - 2 - existing.length;
       const where = i >= 0 ? fresh[i].where : `${resource.path} row ${p.row}`;

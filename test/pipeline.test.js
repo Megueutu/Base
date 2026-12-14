@@ -103,3 +103,13 @@ test('the real database is valid', () => {
   const { errors } = validateDatabase();
   assert.deepEqual(errors, []);
 });
+
+test('refuses to append to a table whose header differs from the schema', () => {
+  const { pkg, runsDir } = sandbox();
+  const file = pkg.resourcePath('salaries');
+  writeFileSync(file, readFileSync(file, 'utf8').replace('work_mode,segment,', 'work_mode,'));
+  stage(runsDir, [
+    { kind: 'salary', ...common, occupation_id: 'software-engineer', region_id: 'us', seniority: 'any', contract_type: 'employee', work_mode: 'any', statistic: 'median', amount: 130000, currency: 'USD', period: 'year', basis: 'gross' },
+  ]);
+  assert.throws(() => ingestRun(RUN, { pkg, runsDir }), /header must be/);
+});
