@@ -1,0 +1,1 @@
+observation_id,run_id,occupation_id,region_id,index_name,dimension,source_code_system,source_code,raw_value,scale_min,scale_max,higher_means,normalized_value,source_id,url,source_tier,published_at,reference_period,accessed_at,confidence,is_estimate,raw_ref,notes

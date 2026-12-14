@@ -1,0 +1,25 @@
+occupation_id,family,name_en,name_pt,soc2018,isco08,cbo2002,codes_verified,notes
+software-engineer,software,Software engineer,Engenheiro(a) de software,15-1252,2512,2124-05,false,Generic developer role; use when a source does not split front-end/back-end.
+frontend-developer,software,Front-end developer,Desenvolvedor(a) front-end,15-1254,2513,,false,
+backend-developer,software,Back-end developer,Desenvolvedor(a) back-end,15-1252,2512,,false,
+fullstack-developer,software,Full-stack developer,Desenvolvedor(a) full stack,15-1252,2512,3171-10,false,
+mobile-developer,software,Mobile developer,Desenvolvedor(a) mobile,15-1252,2514,,false,
+qa-engineer,software,QA / test engineer,Analista de QA / testes,15-1253,2519,,false,
+data-scientist,data,Data scientist,Cientista de dados,15-2051,,,false,No direct ISCO-08 code; verify the ESCO mapping.
+data-engineer,data,Data engineer,Engenheiro(a) de dados,15-1243,,,false,SOC 15-1243 (database architects) is the closest code; confirm per source.
+data-analyst,data,Data analyst,Analista de dados,,,,false,Codes vary by source; record the code each source uses in notes.
+ml-engineer,data,Machine learning engineer,Engenheiro(a) de machine learning,,,,false,Usually grouped with software developers or data scientists; record the source's grouping.
+devops-engineer,infrastructure,DevOps / SRE engineer,Engenheiro(a) DevOps / SRE,15-1244,2522,,false,
+database-administrator,infrastructure,Database administrator,Administrador(a) de banco de dados,15-1242,2521,2123-05,false,
+security-analyst,security,Information security analyst,Analista de segurança da informação,15-1212,2529,,false,
+ux-designer,design,UX / UI designer,Designer UX / UI,15-1255,,,false,
+product-manager,product,Product manager,Gerente de produto (PM),,,,false,No dedicated code in SOC 2018 or ISCO-08; sources use their own grouping.
+engineering-manager,management,Engineering / IT manager,Gerente de engenharia / TI,11-3021,1330,,false,
+it-support-technician,support,IT support technician,Técnico(a) de suporte de TI,15-1232,3512,3172-10,false,
+customer-support-representative,support,Customer support representative,Atendente / analista de atendimento ao cliente,43-4051,4222,,false,Contrast group: highly exposed to generative AI.
+accountant,business,Accountant,Contador(a),13-2011,2411,2522-10,false,Contrast group.
+financial-analyst,business,Financial analyst,Analista financeiro(a),13-2051,2413,,false,Contrast group.
+marketing-specialist,business,Marketing specialist,Analista de marketing,13-1161,2431,,false,Contrast group.
+graphic-designer,design,Graphic designer,Designer gráfico(a),27-1024,2166,,false,Contrast group.
+translator,language,Translator / interpreter,Tradutor(a) / intérprete,27-3091,2643,,false,Contrast group: highly exposed to generative AI.
+lawyer,legal,Lawyer,Advogado(a),23-1011,2611,2410-05,false,Contrast group.

@@ -1,0 +1,242 @@
+{
+  "name": "base-market",
+  "title": "Base — job market database for professionals hired from Brazil",
+  "description": "Salaries, vacancy counts, AI exposure and education requirements by occupation and hiring market. Append-only; every row links to its source.",
+  "profile": "tabular-data-package",
+  "licenses": [
+    {
+      "name": "various",
+      "title": "Third-party data keeps the license of its original source (see data/reference/sources.csv)."
+    }
+  ],
+  "resources": [
+    {
+      "name": "occupations",
+      "path": "reference/occupations.csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          { "name": "occupation_id", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" } },
+          { "name": "family", "type": "string", "constraints": { "required": true, "enum": ["software", "data", "infrastructure", "security", "design", "product", "management", "support", "business", "language", "legal"] } },
+          { "name": "name_en", "type": "string", "constraints": { "required": true } },
+          { "name": "name_pt", "type": "string", "constraints": { "required": true } },
+          { "name": "soc2018", "type": "string", "constraints": { "pattern": "^\\d{2}-\\d{4}$" } },
+          { "name": "isco08", "type": "string", "constraints": { "pattern": "^\\d{4}$" } },
+          { "name": "cbo2002", "type": "string", "constraints": { "pattern": "^\\d{4}-\\d{2}$" } },
+          { "name": "codes_verified", "type": "boolean", "constraints": { "required": true } },
+          { "name": "notes", "type": "string" }
+        ],
+        "primaryKey": "occupation_id"
+      }
+    },
+    {
+      "name": "regions",
+      "path": "reference/regions.csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          { "name": "region_id", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" } },
+          { "name": "kind", "type": "string", "constraints": { "required": true, "enum": ["country", "subnational", "remote", "aggregate"] } },
+          { "name": "name_en", "type": "string", "constraints": { "required": true } },
+          { "name": "name_pt", "type": "string", "constraints": { "required": true } },
+          { "name": "iso2", "type": "string", "constraints": { "pattern": "^[A-Z]{2}$" } },
+          { "name": "currency", "type": "string", "constraints": { "required": true, "pattern": "^[A-Z]{3}$" } },
+          { "name": "salary_payments_per_year", "type": "number", "constraints": { "required": true, "minimum": 12, "maximum": 15 } },
+          { "name": "annual_work_hours", "type": "integer", "constraints": { "required": true, "minimum": 1200, "maximum": 2600 } },
+          { "name": "notes", "type": "string" }
+        ],
+        "primaryKey": "region_id"
+      }
+    },
+    {
+      "name": "sources",
+      "path": "reference/sources.csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          { "name": "source_id", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" } },
+          { "name": "name", "type": "string", "constraints": { "required": true } },
+          { "name": "publisher", "type": "string", "constraints": { "required": true } },
+          { "name": "tier", "type": "string", "constraints": { "required": true, "enum": ["A", "B", "C"] } },
+          { "name": "kind", "type": "string", "constraints": { "required": true, "enum": ["official-statistics", "survey", "research", "recruiter-report", "job-board", "aggregator", "reference"] } },
+          { "name": "domains", "type": "string", "constraints": { "required": true, "pattern": "^(salary|vacancies|ai-exposure|education|fx|taxonomy)(;(salary|vacancies|ai-exposure|education|fx|taxonomy))*$" } },
+          { "name": "regions", "type": "string", "constraints": { "required": true } },
+          { "name": "url", "type": "string", "constraints": { "required": true, "pattern": "^https?://" } },
+          { "name": "access", "type": "string", "constraints": { "required": true, "enum": ["open", "free-registration", "partial-paywall", "paywall"] } },
+          { "name": "update_cadence", "type": "string", "constraints": { "required": true, "enum": ["daily", "monthly", "quarterly", "yearly", "multi-year", "irregular", "one-off"] } },
+          { "name": "license", "type": "string" },
+          { "name": "last_verified", "type": "date" },
+          { "name": "notes", "type": "string" }
+        ],
+        "primaryKey": "source_id"
+      }
+    },
+    {
+      "name": "fx-rates",
+      "path": "fx/fx-rates.csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          { "name": "date", "type": "date", "constraints": { "required": true } },
+          { "name": "currency", "type": "string", "constraints": { "required": true, "pattern": "^[A-Z]{3}$" } },
+          { "name": "brl_per_unit", "type": "number", "constraints": { "required": true, "minimum": 0 } },
+          { "name": "source_id", "type": "string", "constraints": { "required": true } },
+          { "name": "bulletin", "type": "string", "constraints": { "required": true } }
+        ],
+        "primaryKey": ["date", "currency"],
+        "foreignKeys": [
+          { "fields": "source_id", "reference": { "resource": "sources", "fields": "source_id" } }
+        ]
+      }
+    },
+    {
+      "name": "salaries",
+      "path": "observations/salaries.csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          { "name": "observation_id", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^sal-\\d{4}-\\d{2}-\\d{2}(-\\d+)?-\\d{4}$" } },
+          { "name": "run_id", "type": "string", "constraints": { "required": true, "pattern": "^\\d{4}-\\d{2}-\\d{2}(-\\d+)?$" } },
+          { "name": "occupation_id", "type": "string", "constraints": { "required": true } },
+          { "name": "region_id", "type": "string", "constraints": { "required": true } },
+          { "name": "seniority", "type": "string", "constraints": { "required": true, "enum": ["intern", "junior", "mid", "senior", "staff", "lead", "manager", "any"] } },
+          { "name": "contract_type", "type": "string", "constraints": { "required": true, "enum": ["clt", "pj", "employee", "contractor", "freelance", "any"] } },
+          { "name": "work_mode", "type": "string", "constraints": { "required": true, "enum": ["onsite", "hybrid", "remote", "any"] } },
+          { "name": "statistic", "type": "string", "constraints": { "required": true, "enum": ["median", "mean", "p10", "p25", "p75", "p90", "min", "max"] } },
+          { "name": "amount", "type": "number", "constraints": { "required": true, "minimum": 0 } },
+          { "name": "currency", "type": "string", "constraints": { "required": true, "pattern": "^[A-Z]{3}$" } },
+          { "name": "period", "type": "string", "constraints": { "required": true, "enum": ["hour", "month", "year"] } },
+          { "name": "basis", "type": "string", "constraints": { "required": true, "enum": ["gross", "net", "total-compensation"] } },
+          { "name": "sample_size", "type": "integer", "constraints": { "minimum": 1 } },
+          { "name": "annual_gross_local", "type": "number" },
+          { "name": "annual_gross_brl", "type": "number" },
+          { "name": "annual_gross_usd", "type": "number" },
+          { "name": "monthly_equiv_brl", "type": "number" },
+          { "name": "fx_date", "type": "date" },
+          { "name": "source_id", "type": "string", "constraints": { "required": true } },
+          { "name": "url", "type": "string", "constraints": { "required": true, "pattern": "^https?://" } },
+          { "name": "source_tier", "type": "string", "constraints": { "required": true, "enum": ["A", "B", "C"] } },
+          { "name": "published_at", "type": "date" },
+          { "name": "reference_period", "type": "string", "constraints": { "pattern": "^\\d{4}(-(\\d{2}|Q[1-4]))?(/\\d{4}(-(\\d{2}|Q[1-4]))?)?$" } },
+          { "name": "accessed_at", "type": "date", "constraints": { "required": true } },
+          { "name": "confidence", "type": "string", "constraints": { "required": true, "enum": ["high", "medium", "low"] } },
+          { "name": "is_estimate", "type": "boolean", "constraints": { "required": true } },
+          { "name": "raw_ref", "type": "string", "constraints": { "required": true } },
+          { "name": "notes", "type": "string" }
+        ],
+        "primaryKey": "observation_id",
+        "foreignKeys": [
+          { "fields": "occupation_id", "reference": { "resource": "occupations", "fields": "occupation_id" } },
+          { "fields": "region_id", "reference": { "resource": "regions", "fields": "region_id" } },
+          { "fields": "source_id", "reference": { "resource": "sources", "fields": "source_id" } }
+        ]
+      }
+    },
+    {
+      "name": "vacancies",
+      "path": "observations/vacancies.csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          { "name": "observation_id", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^vac-\\d{4}-\\d{2}-\\d{2}(-\\d+)?-\\d{4}$" } },
+          { "name": "run_id", "type": "string", "constraints": { "required": true, "pattern": "^\\d{4}-\\d{2}-\\d{2}(-\\d+)?$" } },
+          { "name": "occupation_id", "type": "string", "constraints": { "required": true } },
+          { "name": "region_id", "type": "string", "constraints": { "required": true } },
+          { "name": "work_mode", "type": "string", "constraints": { "required": true, "enum": ["onsite", "hybrid", "remote", "any"] } },
+          { "name": "metric", "type": "string", "constraints": { "required": true, "enum": ["open-postings", "new-hires", "separations", "net-hires"] } },
+          { "name": "count", "type": "integer", "constraints": { "required": true } },
+          { "name": "window", "type": "string", "constraints": { "required": true, "enum": ["snapshot", "day", "week", "month", "quarter", "year", "12-months"] } },
+          { "name": "query", "type": "string" },
+          { "name": "source_id", "type": "string", "constraints": { "required": true } },
+          { "name": "url", "type": "string", "constraints": { "required": true, "pattern": "^https?://" } },
+          { "name": "source_tier", "type": "string", "constraints": { "required": true, "enum": ["A", "B", "C"] } },
+          { "name": "published_at", "type": "date" },
+          { "name": "reference_period", "type": "string", "constraints": { "pattern": "^\\d{4}(-(\\d{2}|Q[1-4]))?(/\\d{4}(-(\\d{2}|Q[1-4]))?)?$" } },
+          { "name": "accessed_at", "type": "date", "constraints": { "required": true } },
+          { "name": "confidence", "type": "string", "constraints": { "required": true, "enum": ["high", "medium", "low"] } },
+          { "name": "is_estimate", "type": "boolean", "constraints": { "required": true } },
+          { "name": "raw_ref", "type": "string", "constraints": { "required": true } },
+          { "name": "notes", "type": "string" }
+        ],
+        "primaryKey": "observation_id",
+        "foreignKeys": [
+          { "fields": "occupation_id", "reference": { "resource": "occupations", "fields": "occupation_id" } },
+          { "fields": "region_id", "reference": { "resource": "regions", "fields": "region_id" } },
+          { "fields": "source_id", "reference": { "resource": "sources", "fields": "source_id" } }
+        ]
+      }
+    },
+    {
+      "name": "ai-exposure",
+      "path": "observations/ai-exposure.csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          { "name": "observation_id", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^aie-\\d{4}-\\d{2}-\\d{2}(-\\d+)?-\\d{4}$" } },
+          { "name": "run_id", "type": "string", "constraints": { "required": true, "pattern": "^\\d{4}-\\d{2}-\\d{2}(-\\d+)?$" } },
+          { "name": "occupation_id", "type": "string", "constraints": { "required": true } },
+          { "name": "region_id", "type": "string", "constraints": { "required": true } },
+          { "name": "index_name", "type": "string", "constraints": { "required": true, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" } },
+          { "name": "dimension", "type": "string", "constraints": { "required": true, "enum": ["exposure", "automation", "augmentation", "usage-share", "applicability"] } },
+          { "name": "source_code_system", "type": "string", "constraints": { "required": true, "enum": ["soc2018", "soc2010", "onet", "isco08", "cbo2002", "none"] } },
+          { "name": "source_code", "type": "string" },
+          { "name": "raw_value", "type": "number", "constraints": { "required": true } },
+          { "name": "scale_min", "type": "number", "constraints": { "required": true } },
+          { "name": "scale_max", "type": "number", "constraints": { "required": true } },
+          { "name": "higher_means", "type": "string", "constraints": { "required": true, "enum": ["more-exposed", "less-exposed"] } },
+          { "name": "normalized_value", "type": "number", "constraints": { "minimum": 0, "maximum": 1 } },
+          { "name": "source_id", "type": "string", "constraints": { "required": true } },
+          { "name": "url", "type": "string", "constraints": { "required": true, "pattern": "^https?://" } },
+          { "name": "source_tier", "type": "string", "constraints": { "required": true, "enum": ["A", "B", "C"] } },
+          { "name": "published_at", "type": "date" },
+          { "name": "reference_period", "type": "string", "constraints": { "pattern": "^\\d{4}(-(\\d{2}|Q[1-4]))?(/\\d{4}(-(\\d{2}|Q[1-4]))?)?$" } },
+          { "name": "accessed_at", "type": "date", "constraints": { "required": true } },
+          { "name": "confidence", "type": "string", "constraints": { "required": true, "enum": ["high", "medium", "low"] } },
+          { "name": "is_estimate", "type": "boolean", "constraints": { "required": true } },
+          { "name": "raw_ref", "type": "string", "constraints": { "required": true } },
+          { "name": "notes", "type": "string" }
+        ],
+        "primaryKey": "observation_id",
+        "foreignKeys": [
+          { "fields": "occupation_id", "reference": { "resource": "occupations", "fields": "occupation_id" } },
+          { "fields": "region_id", "reference": { "resource": "regions", "fields": "region_id" } },
+          { "fields": "source_id", "reference": { "resource": "sources", "fields": "source_id" } }
+        ]
+      }
+    },
+    {
+      "name": "education",
+      "path": "observations/education.csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          { "name": "observation_id", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^edu-\\d{4}-\\d{2}-\\d{2}(-\\d+)?-\\d{4}$" } },
+          { "name": "run_id", "type": "string", "constraints": { "required": true, "pattern": "^\\d{4}-\\d{2}-\\d{2}(-\\d+)?$" } },
+          { "name": "occupation_id", "type": "string", "constraints": { "required": true } },
+          { "name": "region_id", "type": "string", "constraints": { "required": true } },
+          { "name": "metric", "type": "string", "constraints": { "required": true, "enum": ["share-by-level", "typical-entry-level", "wage-premium-pct", "common-field", "common-certification", "graduates-per-year"] } },
+          { "name": "level", "type": "string", "constraints": { "required": true, "enum": ["none", "secondary", "technical", "bootcamp", "some-college", "associate", "bachelor", "postgraduate", "master", "doctorate", "self-taught", "certification", "any"] } },
+          { "name": "value_number", "type": "number" },
+          { "name": "value_text", "type": "string" },
+          { "name": "unit", "type": "string", "constraints": { "required": true, "enum": ["percent", "count", "text"] } },
+          { "name": "source_id", "type": "string", "constraints": { "required": true } },
+          { "name": "url", "type": "string", "constraints": { "required": true, "pattern": "^https?://" } },
+          { "name": "source_tier", "type": "string", "constraints": { "required": true, "enum": ["A", "B", "C"] } },
+          { "name": "published_at", "type": "date" },
+          { "name": "reference_period", "type": "string", "constraints": { "pattern": "^\\d{4}(-(\\d{2}|Q[1-4]))?(/\\d{4}(-(\\d{2}|Q[1-4]))?)?$" } },
+          { "name": "accessed_at", "type": "date", "constraints": { "required": true } },
+          { "name": "confidence", "type": "string", "constraints": { "required": true, "enum": ["high", "medium", "low"] } },
+          { "name": "is_estimate", "type": "boolean", "constraints": { "required": true } },
+          { "name": "raw_ref", "type": "string", "constraints": { "required": true } },
+          { "name": "notes", "type": "string" }
+        ],
+        "primaryKey": "observation_id",
+        "foreignKeys": [
+          { "fields": "occupation_id", "reference": { "resource": "occupations", "fields": "occupation_id" } },
+          { "fields": "region_id", "reference": { "resource": "regions", "fields": "region_id" } },
+          { "fields": "source_id", "reference": { "resource": "sources", "fields": "source_id" } }
+        ]
+      }
+    }
+  ]
+}

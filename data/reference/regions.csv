@@ -1,0 +1,16 @@
+region_id,kind,name_en,name_pt,iso2,currency,salary_payments_per_year,annual_work_hours,notes
+br,country,Brazil,Brasil,BR,BRL,12,2080,CLT monthly salaries are annualized × 13.33 (13th salary + 1/3 vacation bonus) by tools/ingest.js; PJ and others × 12.
+br-sp,subnational,São Paulo (state),Estado de São Paulo,BR,BRL,12,2080,Same annualization rules as br.
+remote-br-usd,remote,Remote from Brazil (paid in USD),Remoto a partir do Brasil (pago em USD),BR,USD,12,2080,Foreign employer or platform paying a Brazil-based professional in USD; usually contractor.
+remote-br-eur,remote,Remote from Brazil (paid in EUR),Remoto a partir do Brasil (pago em EUR),BR,EUR,12,2080,Foreign employer or platform paying a Brazil-based professional in EUR; usually contractor.
+us,country,United States,Estados Unidos,US,USD,12,2080,BLS annualizes hourly wages × 2080.
+ca,country,Canada,Canadá,CA,CAD,12,2080,40 h × 52 convention; check the source's own hourly-to-annual rule.
+gb,country,United Kingdom,Reino Unido,GB,GBP,12,2080,40 h × 52 convention; ONS ASHE also publishes annual figures directly.
+de,country,Germany,Alemanha,DE,EUR,12,2080,Entgeltatlas publishes monthly gross; 13th-month pay varies by employer and is not assumed.
+nl,country,Netherlands,Países Baixos,NL,EUR,12,2080,Statutory 8% holiday allowance is often quoted on top of the monthly salary; record it in notes.
+ie,country,Ireland,Irlanda,IE,EUR,12,2080,
+pt,country,Portugal,Portugal,PT,EUR,14,2080,Monthly salaries are paid 14 times a year (holiday and Christmas allowances).
+es,country,Spain,Espanha,ES,EUR,12,2080,Salaries are usually quoted per year; 14 payments are common but the annual figure already includes them.
+fr,country,France,França,FR,EUR,12,2080,
+eu,aggregate,European Union,União Europeia,,EUR,12,2080,Only for figures published for the EU as a whole.
+global,aggregate,Global,Global,,USD,12,2080,Only for indices or surveys that are not split by country.
