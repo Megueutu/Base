@@ -102,6 +102,7 @@
           { "name": "seniority", "type": "string", "constraints": { "required": true, "enum": ["intern", "junior", "mid", "senior", "staff", "lead", "manager", "any"] } },
           { "name": "contract_type", "type": "string", "constraints": { "required": true, "enum": ["clt", "pj", "employee", "contractor", "freelance", "any"] } },
           { "name": "work_mode", "type": "string", "constraints": { "required": true, "enum": ["onsite", "hybrid", "remote", "any"] } },
+          { "name": "segment", "type": "string", "constraints": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" } },
           { "name": "statistic", "type": "string", "constraints": { "required": true, "enum": ["median", "mean", "p10", "p25", "p75", "p90", "min", "max"] } },
           { "name": "amount", "type": "number", "constraints": { "required": true, "minimum": 0 } },
           { "name": "currency", "type": "string", "constraints": { "required": true, "pattern": "^[A-Z]{3}$" } },

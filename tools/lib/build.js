@@ -5,7 +5,7 @@ import { loadPackage, OBSERVATION_TABLES } from './datapackage.js';
 import { median } from './normalize.js';
 
 const SERIES_KEYS = {
-  salaries: ['occupation_id', 'region_id', 'seniority', 'contract_type', 'work_mode', 'statistic', 'basis', 'source_id', 'url'],
+  salaries: ['occupation_id', 'region_id', 'seniority', 'contract_type', 'work_mode', 'segment', 'statistic', 'basis', 'source_id', 'url'],
   vacancies: ['occupation_id', 'region_id', 'work_mode', 'metric', 'window', 'query', 'source_id'],
   'ai-exposure': ['occupation_id', 'region_id', 'index_name', 'dimension', 'source_id'],
   education: ['occupation_id', 'region_id', 'metric', 'level', 'value_text', 'source_id'],

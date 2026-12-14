@@ -86,7 +86,7 @@ export function validateDatabase({ pkg = loadPackage(), runsDir = RUNS_DIR, now 
   warnings.push(
     ...driftWarnings(
       salaries,
-      ['occupation_id', 'region_id', 'seniority', 'contract_type', 'work_mode', 'statistic', 'basis', 'source_id'],
+      ['occupation_id', 'region_id', 'seniority', 'contract_type', 'work_mode', 'segment', 'statistic', 'basis', 'source_id'],
       'annual_gross_usd',
       (a, b) => Math.abs(b - a) / a > SALARY_DRIFT,
       (a, b) => `annual_gross_usd moved ${a.annual_gross_usd} → ${b.annual_gross_usd} since run ${a.run_id}`,

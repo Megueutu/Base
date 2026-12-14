@@ -118,6 +118,7 @@ annualized like gross pay but never mixed with gross pay in summaries.
 |-------|---------|
 | `seniority` | As the source labels it; `any` when the source does not split by level. |
 | `contract_type` | `clt`, `pj` (Brazil); `employee`, `contractor`, `freelance` (elsewhere); `any`. |
+| `segment` (salaries) | Optional kebab-case cut the source applies that no other column captures, e.g. `company-size-large`, `company-size-small-medium`, `big-tech`. Part of the series key, so rows that differ only by segment never replace each other. |
 | `statistic` | One row per statistic. A published range becomes a `min` row and a `max` row. |
 | `metric` (vacancies) | `open-postings` (job board count), `new-hires` (CAGED admissions), `separations`, `net-hires`. |
 | `window` (vacancies) | Period the count covers; `snapshot` for a live job-board count. |
